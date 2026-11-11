@@ -5,10 +5,6 @@ if __name__ == '__main__':
     sys_path.append(str(PurePath(__file__).parent.parent))
 from lib.document_node import DocumentNode
 from lib.models import Ref
-# from lib.structure_scanner import StructureScanner, DocumentNode
-# from lib.models import Card, InstanceDBEntry, Ref
-# from module_manager import ModuleManager
-# from lib.module_tracker import ModuleTracker
 
 
 class ContentManager:
@@ -40,6 +36,8 @@ class ContentManager:
                 # Step 1.2 - Update card with that metadata
                 for key, value in got_meta.items():
                     node.metadata[key] = value
+            else:
+                print("It wasn't a file, turns out that may happen")
 
             # Step 2 - get module from metadata
             module = self.pm_modules.get(node.metadata.get("module"))
@@ -119,79 +117,15 @@ class ContentManager:
     # current_node: DocumentNode
     #
     # @classmethod
-    # def fetch_content_from_scanner(cls):
-    #     for node in StructureScanner.tree:
-    #         if node.metadata.get("module") and not node.has_attribute("escaped"):
-    #             cls.nodes.append(node)
-    #
-    # @classmethod
-    # def parse_files(cls):
-    #     for node in cls.nodes:
-    #         cls.current_node = node
-    #         node_card = Card(
-    #             node=node,
-    #             file=True,
-    #             meta=node.metadata,
-    #             content=None
-    #         )
-    #         node.ref = cls.get_ref(node_card)
-    #
-    # @classmethod
-    # def get_ref(cls, card: Card) -> Ref:
-    #     # Step 1 - check if we're dealing with a file
-    #     if card.file:
-    #         # Step 1.1 - read metadata from file using module that understands the file
-    #         module = ModuleManager.get_module(card.meta.get("module"))
-    #         got_meta = module.get_metadata(card)
-    #         # Step 1.2 - Update card with that metadata
-    #         for key, value in got_meta.items():
-    #             card.meta[key] = value
-    #
-    #     # Step 2 - get module from metadata
-    #     module = ModuleManager.get_module(card.meta.get("module"))
-    #     if not module:
-    #         raise RuntimeError(f"Module \"{card.meta.get('module')}\" was requested, but such module was never registered.")
-    #
-    #     # Step 3 - order instance record from the module
-    #     instance_record = module.parse(card)
-    #
-    #     # Step 4 - register that instance and fetch Ref record
-    #     ref = cls.register_instance(instance_record, card)
-    #     return ref
-    #
-    # @classmethod
-    # def register_instance(cls, instance_record: InstanceDBEntry, card: Card) -> Ref:
-    #     report = ModuleTracker.add_record(instance_record)
-    #     ref = report.ref
-    #     register_method = report.module_file_register_method
-    #     if register_method:
-    #         cls.files_to_register.append(register_method)
-    #         #
-    #     card.node.all_refs.append(ref)
-    #     #
-    #     print(f"Instance of {ref.module} registered with ID: {ref.ref_id}")
-    #     return ref
-    #
-    # @classmethod
     # def get_instance_records(cls):
     #     groups = ModuleTracker.get_instance_db_record_groups()
     #     unpacked = []
     #     for group in groups:
     #         unpacked.extend([instance for instance in group.instance_list])
     #     return unpacked
-
+    #
     #
     #   PRINTING RELATED METHODS
-    #
-
-    # @classmethod
-    # def print_html(cls):
-    #     yield '    <main id="main"></main>\n'
-    #
-    # @classmethod
-    # def queue_module_printing(cls):
-    #     for register in cls.files_to_register:
-    #         register()
     #
     # @classmethod
     # def print_instance_db(cls, beginning: str):

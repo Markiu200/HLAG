@@ -168,7 +168,7 @@ class ModuleManager:
         return widget_list
 
 
-__all__ = [ModuleManager, Module]
+__all__ = [ModuleManager, Module, RegisteredPrint, RegisteredCheck]
 
 if __name__ == '__main__':
     from init_config import init_config, init_logger

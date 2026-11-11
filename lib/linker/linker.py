@@ -1,6 +1,9 @@
 import ast
 from pathlib import PurePath
 # Own imports
+if __name__ == '__main__':
+    from sys import path as sys_path
+    sys_path.append(str(PurePath(__file__).parent.parent))
 from content_manager import ContentManager
 from structure_scanner import StructureScanner
 from models import Ref
