@@ -126,6 +126,19 @@ def main(config: Config, module_manager: ModuleManager):
     js_manager.register(content_records, is_file=False, delayed=True)
 
     #
+    # ContentManager / CodeBocks - register prints for used PMModules
+    #
+    encountered_modules_codenames = [x.codename for x in content_manager.get_used_modules()]
+    registered_prints = module_manager.get_prints_list()
+    for codename in encountered_modules_codenames:
+        module_prints = [x for x in registered_prints if x.codename == codename]
+        for a_print in module_prints:
+            if a_print.print_type == "js":
+                js_manager.register(a_print.value, is_file=a_print.is_file, delayed=a_print.is_delayed)
+            elif a_print.print_type == "css":
+                css_manager.register(a_print.value, is_file=a_print.is_file, delayed=a_print.is_delayed)
+
+    #
     # Other parts here
     #
 
