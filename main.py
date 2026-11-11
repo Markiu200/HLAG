@@ -106,6 +106,9 @@ def main(config: Config, module_manager: ModuleManager):
     #
     js_manager = CodeBlock("<script>", "</script>")
     toolbox.js_manager = js_manager
+    ## Register static JS
+    js_manager.register(PurePath(assets_dir, "js", "state_manager.js"), is_file=True, is_delayed=False)
+    js_manager.register(PurePath(assets_dir, "js", "state_manager.js"), is_file=True, is_delayed=True)
 
     #
     # CSS manager part
@@ -173,47 +176,20 @@ def main(config: Config, module_manager: ModuleManager):
         config.get_base_config().get("output_name"))
     )
 
-    # Content manager gets the files it can use from structure scanner
-    ContentManager.fetch_content_from_scanner()
-
-    # Content manager translates files to JSREF things
-    ContentManager.parse_files()
-
     #
     #   REGISTERING EVERYTHING FOR PRINTING
     #   register them in appropriate order
     #
 
-    # Register document beginnig for printing
-    printer.register(yield_snippet_with_args("beginning", title=config.get_base_config().get("output_title")))
-
     this_file_dir = PurePath(__file__).parent
 
-    # Register document CSS for printing
-    CSSManager.register(PurePath(this_file_dir, r"assets\css\default.css"))
-    printer.register(CSSManager.print())
-
-    # Register middle part of document (after style and open body) for printing
-    printer.register(yield_snippet("middle"))
-
-    # Register navigation for printing
-    printer.register(yield_snippet("nav"))
-
-    # ContentManager registers it's container for printing
-    printer.register(ContentManager.print_html())
-
     # Register JS parts for printing
-    # state manager
-    JSManager.register_file(PurePath(this_file_dir, r"assets\js\state_manager.js"))
-    JSManager.register_file_delayed(PurePath(this_file_dir, r"assets\js\state_manager_delayed.js"))
     # Linker
     JSManager.register_print(Linker.print_js())
     # ReferenceResolver
     JSManager.register_file(PurePath(this_file_dir, r"snippets\ref_resolver.js"))
     # Modules dependencies
     JSManager.register_file(PurePath(this_file_dir, r"snippets/js_module_instance.js"))
-    # Modules
-    ContentManager.queue_module_printing()
     # ContentManager
     JSManager.register_print(ContentManager.print_js())
     # All of that to the printer
