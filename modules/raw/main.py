@@ -36,9 +36,9 @@ class Raw(IModule):
         if self.module_manager:
             # Register prints
             js_path = PurePath(self.module_path, "js.js")
-            controller_path = PurePath(self.module_path, "raw.js")
+            css_path = PurePath(self.module_path, "raw.css")
             self.module_manager.register_print(self.info.get("codename"), js_path, "js", is_file=True, is_delayed=False)
-            self.module_manager.register_print(self.info.get("codename"), controller_path, "js", is_file=True, is_delayed=False)
+            self.module_manager.register_print(self.info.get("codename"), css_path, "css", is_file=True, is_delayed=False)
             # Register checks
             txt_check = import_module("raw.txt_check")
             self.module_manager.register_check(self.info.get("codename"), txt_check.TXTCheck(), "mid")
