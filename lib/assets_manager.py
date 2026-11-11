@@ -6,10 +6,9 @@ from pathlib import PurePath
 if __name__ == '__main__':
     from sys import path as sys_path
     sys_path.append(str(PurePath(__file__).parent.parent))
-from lib.i_assets_manager import IAssetsManager
 
 
-class AssetsManager(IAssetsManager):
+class AssetsManager:
     def __init__(self, assets_dir_name: str, input_dir_path: PurePath, output_dir_path: PurePath, logger_name: str = None):
         self.assets_dir_name = assets_dir_name
         self.input_dir_path = input_dir_path
