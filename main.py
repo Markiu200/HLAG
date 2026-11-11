@@ -23,7 +23,6 @@ from assets.html_snippets import html_snippets
 # todo css_manager instantiated early to be able to choose styles
 # todo db_manager gets all dictionaries from structure_scanner
 #
-# todo checks registration for pm modules
 # todo gui registration for pm modules
 # todo make Tagmatcher as some sort of utility
 
@@ -114,7 +113,7 @@ def main(config: Config, module_manager: ModuleManager):
     css_manager = CodeBlock("<style>", "</style>", logger_name=config_ns.get("logger_name"))
     toolbox.css_manager = css_manager
     ## Register default CSS
-    css_manager.register(PurePath(assets_dir, "css", "default.css"), is_file=True, delayed=False)
+    css_manager.register(PurePath(assets_dir, "css", "default.css"), is_file=True, is_delayed=False)
 
     #
     # ContentManager part
@@ -123,7 +122,7 @@ def main(config: Config, module_manager: ModuleManager):
     toolbox.content_manager = content_manager
     content_manager.run(root_node)
     content_records = json.dumps(content_manager.get_records())
-    js_manager.register(content_records, is_file=False, delayed=True)
+    js_manager.register(content_records, is_file=False, is_delayed=True)
 
     #
     # ContentManager / CodeBocks - register prints for used PMModules
@@ -134,9 +133,9 @@ def main(config: Config, module_manager: ModuleManager):
         module_prints = [x for x in registered_prints if x.codename == codename]
         for a_print in module_prints:
             if a_print.print_type == "js":
-                js_manager.register(a_print.value, is_file=a_print.is_file, delayed=a_print.is_delayed)
+                js_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed)
             elif a_print.print_type == "css":
-                css_manager.register(a_print.value, is_file=a_print.is_file, delayed=a_print.is_delayed)
+                css_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed)
 
     #
     # Other parts here
@@ -166,7 +165,6 @@ def main(config: Config, module_manager: ModuleManager):
         f.write(html_snippets.get("ending"))
 
     return 0
-
 
     # Printer is instantiated
     printer = Printer()

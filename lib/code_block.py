@@ -18,20 +18,20 @@ class CodeBlock:
         if logger_name:
             self.logger = logging.getLogger(logger_name)
 
-    def register(self, value: str | PurePath, is_file: bool = False, delayed: bool = False):
-        if delayed and is_file:
+    def register(self, value: str | PurePath, is_file: bool = False, is_delayed: bool = False):
+        if is_delayed and is_file:
             if os_path.isfile(str(value)):
                 self.registered_delayed_prints.append(DelayedFileRegisterable(value))
             else:
                 if self.logger:
                     self.logger.error(f"{value} is not a file - file not registered!")
-        elif not delayed and is_file:
+        elif not is_delayed and is_file:
             if os_path.isfile(str(value)):
                 self.registered_prints.append(FileRegisterable(value))
             else:
                 if self.logger:
                     self.logger.error(f"{value} is not a file - file not registered!")
-        elif delayed and not is_file:
+        elif is_delayed and not is_file:
             self.registered_delayed_prints.append(DelayedCodeRegisterable(value))
         else:
             self.registered_prints.append(CodeRegisterable(value))
