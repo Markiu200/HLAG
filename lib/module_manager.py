@@ -28,6 +28,15 @@ class RegisteredCheck:
         self.check_type = check_type
 
 
+class RegisteredPrint:
+    def __init__(self, codename: str, value, print_type: str, is_file: bool, is_delayed: bool):
+        self.codename = codename
+        self.value = value
+        self.print_type = print_type
+        self.is_file = is_file
+        self.is_delayed = is_delayed
+
+
 class ModuleManager:
     def __init__(self, config: Config, toolbox: Toolbox):
         self.config = config
@@ -39,7 +48,7 @@ class ModuleManager:
         #
         self.modules_dir_path = None
         self.registered_modules: list[Module] = []
-        self.registered_prints: list[tuple] = []
+        self.registered_prints: list[RegisteredPrint] = []
         self.registered_checks: list[RegisteredCheck] = []
 
     def initialize(self):
@@ -119,10 +128,10 @@ class ModuleManager:
         #
         self.registered_modules.append(new_module)
 
-    def register_print(self, codename: str, value, code_type: str, is_file: bool, is_delayed: bool):
+    def register_print(self, codename: str, value, print_type: str, is_file: bool, is_delayed: bool):
         """Meant to be used by pmmodules in their __init__. 'codename' would be their codename."""
-        self.registered_prints.append(
-            (value, code_type, is_file, is_delayed)
+        self.registered_prints.append(RegisteredPrint
+            (codename, value, print_type, is_file, is_delayed)
         )
 
     def register_check(self, codename: str, check: BaseCheck, check_type: str):
@@ -144,6 +153,9 @@ class ModuleManager:
 
     def get_checks_list(self):
         return self.registered_checks
+
+    def get_prints_list(self):
+        return self.registered_prints
 
     def get_gui_widgets(self):
         widget_list = []
