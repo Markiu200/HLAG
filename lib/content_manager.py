@@ -17,7 +17,7 @@ class ContentManager:
     def __init__(self, pm_modules: dict):
         self.nodes: list[DocumentNode] = []
         self.current_node: DocumentNode | None = None  # DocumentNode that is currently being parsed
-        self.encountered_modules = set()
+        self.encountered_modules: set[Module] = set()
         self.tracked_modules_count = dict()
         self.records = []
         self.pm_modules: dict[str, Module] = pm_modules  # dict of all modules found by module manager
@@ -100,8 +100,15 @@ class ContentManager:
         self.tracked_modules_count[module] += 1
         return self.tracked_modules_count[module]
 
+    ###########
+    # Getters #
+    ###########
+
     def get_records(self) -> list:
         return self.records
+
+    def get_used_modules(self) -> set:
+        return self.encountered_modules
 
     #
     #
@@ -284,3 +291,7 @@ if __name__ == '__main__':
 
     # Internally saved records
     print(content_manager.records)
+
+    # Encountered modules
+    print(content_manager.get_used_modules())
+    print("Finished. Set breakpoint here.")
