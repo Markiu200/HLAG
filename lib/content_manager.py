@@ -86,7 +86,7 @@ class ContentManager:
                 "module": module.codename,
                 "id": instance_no,
                 "data": pm_module_result,
-                "meta": self.current_node.metadata
+                "meta": dict(self.current_node.metadata)
             }
         )
         #
