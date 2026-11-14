@@ -107,7 +107,7 @@ class ContentManager {
         }
     }
     /**
-     * @param {ContentManagerWindowRequest} windowRequest 
+     * @param {ContentManagerWindowRequest} windowRequest
      */
     static openWindow(windowRequest) {
         let requestedWindow = ContentManager.createdWindows.find((created) => {
@@ -129,7 +129,7 @@ class ContentManager {
         return requestedWindow;
     }
     /**
-     * @param {ContentManagerWindowRequest} windowRequest 
+     * @param {ContentManagerWindowRequest} windowRequest
      */
     static createWindow(windowRequest) {
         let newWindow = new ContentWindow(windowRequest.id, windowRequest.title);
@@ -143,7 +143,7 @@ class ContentManager {
         return requestedWindow;
     }
     /**
-     * @param {RequestedWindow} requestedWindow 
+     * @param {RequestedWindow} requestedWindow
      */
     static closeWindow(requestedWindow) {
         let openedWindowRequest = ContentManager.openedWindows.find((opened) => {
