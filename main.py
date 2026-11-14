@@ -14,6 +14,7 @@ from lib.assets_manager import AssetsManager
 from lib.code_block import CodeBlock
 from lib.content_manager import ContentManager
 from assets.html_snippets import html_snippets
+from utils import dict_list_to_grouped_dict, grouped_dict_to_grouped_list
 # from lib.linker import Linker
 
 
@@ -124,11 +125,25 @@ def main(config: Config, module_manager: ModuleManager):
     content_manager = ContentManager(module_manager.get_modules_dict_by_codename())
     toolbox.content_manager = content_manager
     content_manager.run(root_node)
-    content_records = json.dumps(content_manager.get_records())
-    js_manager.register(content_records, is_file=False, is_delayed=True)
+    # todo move to proper thing
+    # content_records = json.dumps(content_manager.get_records())
+    # js_manager.register(content_records, is_file=False, is_delayed=True)
 
     #
-    # ContentManager / CodeBocks - register prints for used PMModules
+    # JS population - static module superclass
+    #
+    js_manager.register(PurePath(assets_dir, "js", "js_module_instance.js"), is_file=True, is_delayed=False)
+
+    # todo
+    # JS population - Linker
+    # todo
+
+    # todo
+    # JS population - RefResolver
+    # todo
+
+    #
+    # JS population - ContentManager / CodeBocks - register prints for used PMModules
     #
     encountered_modules_codenames = [x.codename for x in content_manager.get_used_modules()]
     registered_prints = module_manager.get_prints_list()
@@ -139,6 +154,26 @@ def main(config: Config, module_manager: ModuleManager):
                 js_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed)
             elif a_print.print_type == "css":
                 css_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed)
+
+    # todo
+    # JS population - ContentManager JS itself
+    # todo
+    try:
+        with open(PurePath(assets_dir, "js", "js_content_manager.js")) as f:
+            cm_print = f.read()
+            ## Instances
+            cm_records = content_manager.get_records()
+            cm_grouped_records = dict_list_to_grouped_dict(cm_records, "module")
+            cm_grouped_records_list = grouped_dict_to_grouped_list(cm_grouped_records)
+            cm_map = "".join(["static instanceDB = new Map(", json.dumps(cm_grouped_records_list), ");"])
+            ## Controllers
+            # todo Controllers
+            ## Print
+            cm_print = cm_print.replace("//PLACEHOLDER_FOR_INSTANCEDB", cm_map)
+            js_manager.register(cm_print, is_file=False, is_delayed=False)
+    except FileNotFoundError as e:
+        if logger:
+            logger.error(f'ContentManager print file not found in {PurePath(assets_dir, "js", "js_content_manager.js")}!')
 
     #
     # Other parts here
@@ -189,14 +224,11 @@ def main(config: Config, module_manager: ModuleManager):
     # ReferenceResolver
     JSManager.register_file(PurePath(this_file_dir, r"snippets\ref_resolver.js"))
     # Modules dependencies
-    JSManager.register_file(PurePath(this_file_dir, r"snippets/js_module_instance.js"))
+    JSManager.register_file(PurePath(this_file_dir, r"assets/js/js_module_instance.js"))
     # ContentManager
     JSManager.register_print(ContentManager.print_js())
     # All of that to the printer
     printer.register(JSManager.print())
-
-    # Register document ending for printing
-    printer.register(yield_snippet("ending"))
 
     # Print
     # printer.print()
