@@ -161,15 +161,34 @@ def main(config: Config, module_manager: ModuleManager):
     try:
         with open(PurePath(assets_dir, "js", "js_content_manager.js")) as f:
             cm_print = f.read()
+            #
             ## Instances
             cm_records = content_manager.get_records()
             cm_grouped_records = dict_list_to_grouped_dict(cm_records, "module")
             cm_grouped_records_list = grouped_dict_to_grouped_list(cm_grouped_records)
             cm_map = "".join(["static instanceDB = new Map(", json.dumps(cm_grouped_records_list), ");"])
+            #
             ## Controllers
-            # todo Controllers
+            cm_used_modules = content_manager.get_used_modules()
+            all_pm_modules = module_manager.get_modules_dict_by_codename()
+            cm_controllers_map = "["
+            for used_module in cm_used_modules:
+                pm_controller = all_pm_modules.get(used_module.codename).module_info.get("controller")
+                if pm_controller is None:
+                    pm_controller = "null"
+                cm_controllers_map = "".join([cm_controllers_map, f'["{used_module.codename}", {pm_controller}],'])
+            cm_controllers_map = "".join([cm_controllers_map, ']'])
+            #
+            # static controllerMap = new Map([
+            #     ["py_doc_navigation", null],
+            #     ["code_copy", CodeCopyModuleController],
+            #     ["raw", RawModuleController]
+            # ]);
+            cm_controllers = "".join(["static controllerMap = new Map(", cm_controllers_map, ");"])
+            #
             ## Print
             cm_print = cm_print.replace("//PLACEHOLDER_FOR_INSTANCEDB", cm_map)
+            cm_print = cm_print.replace("//PLACEHOLDER_FOR_CONTROLLERMAP", cm_controllers)
             js_manager.register(cm_print, is_file=False, is_delayed=False)
     except FileNotFoundError as e:
         if logger:
