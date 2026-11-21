@@ -132,9 +132,9 @@ def main(config: Config, module_manager: ModuleManager):
     #
     js_manager.register(PurePath(assets_dir, "js", "js_module_instance.js"), is_file=True, is_delayed=False)
 
-    # todo
+    #
     # JS population - Linker
-    # todo
+    #
     linker = Linker()
     linker_map = linker.print_js(root_node, content_manager.get_records())
     try:
