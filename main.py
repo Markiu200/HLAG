@@ -137,8 +137,15 @@ def main(config: Config, module_manager: ModuleManager):
     # todo
     linker = Linker()
     linker_map = linker.print_js(root_node, content_manager.get_records())
-    js_manager.register(linker_map, is_file=False, is_delayed=False)
-    # js_manager.register(PurePath(assets_dir, "js", "js_module_instance.js"), is_file=True, is_delayed=False)
+    try:
+        with open(PurePath(assets_dir, "js", "linker.js")) as f:
+            linker_print = f.read()
+            linker_print = linker_print.replace("//PLACEHOLDER_FOR_LINKMAP", linker_map)
+            js_manager.register(linker_print, is_file=False, is_delayed=False)
+    except FileNotFoundError:
+        if logger:
+            logger.error(
+                f'Linker print file not found in {PurePath(assets_dir, "js", "linker.js")}!')
 
     #
     # JS population - RefResolver
