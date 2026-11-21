@@ -138,9 +138,10 @@ def main(config: Config, module_manager: ModuleManager):
     # JS population - Linker
     # todo
 
-    # todo
+    #
     # JS population - RefResolver
-    # todo
+    #
+    js_manager.register(PurePath(assets_dir, "js", "js_ref_resolver.js"), is_file=True, is_delayed=False)
 
     #
     # JS population - ContentManager / CodeBocks - register prints for used PMModules
