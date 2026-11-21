@@ -99,7 +99,7 @@ class Raw(IModule):
                     break
         return metadata
 
-    def parse(self, value, metadata: dict, is_file: bool) -> str:
+    def parse(self, value, metadata: dict, is_file: bool) -> dict:
         # Step 1 - If parsing file, get content from file
         if is_file:
             with open(str(value)) as f:
@@ -151,14 +151,11 @@ class Raw(IModule):
             data_list.append(Text(content))
 
         # Step 5 - Return encoded content
-        merged_data_list = ", ".join([item.js_prepared() for item in data_list])
-        result_data = "".join(['{"nodes": [', merged_data_list, "]}"])
-        #
-        # result_entry = InstanceDBEntry(
-        #     module=self.get_info()["name"],
-        #     data=result_data,
-        #     meta=card.meta
-        # )
+        # merged_data_list = ", ".join([item.js_prepared() for item in data_list])
+        # result_data = "".join(['{"nodes": [', merged_data_list, "]}"])
+        result_data = {"nodes": []}
+        for item in data_list:
+            result_data["nodes"].append(item.js_prepared())
         return result_data
 
     def replace_orders(self, content: str, metadata: dict) -> str:
@@ -242,7 +239,7 @@ class Raw(IModule):
 
 
 class Element:
-    def js_prepared(self) -> str:
+    def js_prepared(self) -> dict:
         pass
 
 
@@ -250,16 +247,18 @@ class Text(Element):
     def __init__(self, string: str):
         self.string = string
 
-    def js_prepared(self) -> str:
-        return "".join(['{"isRef": 0, "line": ', IModule.json_sanitize(self.string), "}"])
+    def js_prepared(self) -> dict:
+        # return "".join(['{"isRef": 0, "line": ', IModule.json_sanitize(self.string), "}"])
+        return {"isRef": 0, "line": IModule.json_sanitize(self.string)}
 
 
 class Order(Element):
     def __init__(self, string: str):
         self.string = string
 
-    def js_prepared(self) -> str:
-        return "".join(['{"isRef": 1, "line": `', self.string, "`}"])
+    def js_prepared(self) -> dict:
+        # return "".join(['{"isRef": 1, "line": `', self.string, "`}"])
+        return {"isRef": 1, "line": self.string}
 
 
 _all_ = [Raw]

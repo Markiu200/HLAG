@@ -23,14 +23,14 @@ class IModule(ABC):
         pass
 
     @abstractmethod
-    def parse(self, value, metadata: dict, is_file: bool) -> str:
+    def parse(self, value, metadata: dict, is_file: bool) -> dict:
         pass
 
     @classmethod
     def json_sanitize(cls, line: str | None):
         if line is None:
-            return 'null'
+            return None
         result = line.replace("\\", "\\\\")
         result = result.replace("$", "\\$")
         result = result.replace("`", "\\`")
-        return fr"`{result}`"
+        return fr"{result}"
