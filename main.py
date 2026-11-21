@@ -15,7 +15,7 @@ from lib.code_block import CodeBlock
 from lib.content_manager import ContentManager
 from assets.html_snippets import html_snippets
 from utils import dict_list_to_grouped_dict, grouped_dict_to_grouped_list
-# from lib.linker import Linker
+from lib.linker import Linker
 
 
 # todo output directory created if doesn't exist
@@ -24,6 +24,7 @@ from utils import dict_list_to_grouped_dict, grouped_dict_to_grouped_list
 # todo css_manager instantiated early to be able to choose styles
 # todo db_manager gets all dictionaries from structure_scanner
 #
+# todo remove Ref references from Linker, maybe even DocumentNode if possible
 # todo gui registration for pm modules
 # todo make Tagmatcher as some sort of utility
 
@@ -134,6 +135,10 @@ def main(config: Config, module_manager: ModuleManager):
     # todo
     # JS population - Linker
     # todo
+    linker = Linker()
+    linker_map = linker.print_js(root_node, content_manager.get_records())
+    js_manager.register(linker_map, is_file=False, is_delayed=False)
+    # js_manager.register(PurePath(assets_dir, "js", "js_module_instance.js"), is_file=True, is_delayed=False)
 
     #
     # JS population - RefResolver
