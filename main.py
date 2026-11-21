@@ -125,9 +125,6 @@ def main(config: Config, module_manager: ModuleManager):
     content_manager = ContentManager(module_manager.get_modules_dict_by_codename())
     toolbox.content_manager = content_manager
     content_manager.run(root_node)
-    # todo move to proper thing
-    # content_records = json.dumps(content_manager.get_records())
-    # js_manager.register(content_records, is_file=False, is_delayed=True)
 
     #
     # JS population - static module superclass
@@ -156,9 +153,9 @@ def main(config: Config, module_manager: ModuleManager):
             elif a_print.print_type == "css":
                 css_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed)
 
-    # todo
+    #
     # JS population - ContentManager JS itself
-    # todo
+    #
     try:
         with open(PurePath(assets_dir, "js", "js_content_manager.js")) as f:
             cm_print = f.read()
@@ -170,6 +167,13 @@ def main(config: Config, module_manager: ModuleManager):
             cm_map = "".join(["static instanceDB = new Map(", json.dumps(cm_grouped_records_list), ");"])
             #
             ## Controllers
+            # Example:
+            # static controllerMap = new Map([
+            #     ["py_doc_navigation", null],
+            #     ["code_copy", CodeCopyModuleController],
+            #     ["raw", RawModuleController]
+            # ]);
+            #
             cm_used_modules = content_manager.get_used_modules()
             all_pm_modules = module_manager.get_modules_dict_by_codename()
             cm_controllers_map = "["
@@ -179,25 +183,15 @@ def main(config: Config, module_manager: ModuleManager):
                     pm_controller = "null"
                 cm_controllers_map = "".join([cm_controllers_map, f'["{used_module.codename}", {pm_controller}],'])
             cm_controllers_map = "".join([cm_controllers_map, ']'])
-            #
-            # static controllerMap = new Map([
-            #     ["py_doc_navigation", null],
-            #     ["code_copy", CodeCopyModuleController],
-            #     ["raw", RawModuleController]
-            # ]);
             cm_controllers = "".join(["static controllerMap = new Map(", cm_controllers_map, ");"])
             #
             ## Print
             cm_print = cm_print.replace("//PLACEHOLDER_FOR_INSTANCEDB", cm_map)
             cm_print = cm_print.replace("//PLACEHOLDER_FOR_CONTROLLERMAP", cm_controllers)
             js_manager.register(cm_print, is_file=False, is_delayed=False)
-    except FileNotFoundError as e:
+    except FileNotFoundError:
         if logger:
             logger.error(f'ContentManager print file not found in {PurePath(assets_dir, "js", "js_content_manager.js")}!')
-
-    #
-    # Other parts here
-    #
 
     #
     # Printing part
@@ -223,36 +217,6 @@ def main(config: Config, module_manager: ModuleManager):
         f.write(html_snippets.get("ending"))
 
     return 0
-
-    # Printer is instantiated
-    printer = Printer()
-    printer.set_output_file_path(PurePath(
-        config.get_base_config().get("output_path"),
-        config.get_base_config().get("output_name"))
-    )
-
-    #
-    #   REGISTERING EVERYTHING FOR PRINTING
-    #   register them in appropriate order
-    #
-
-    this_file_dir = PurePath(__file__).parent
-
-    # Register JS parts for printing
-    # Linker
-    JSManager.register_print(Linker.print_js())
-    # ReferenceResolver
-    JSManager.register_file(PurePath(this_file_dir, r"snippets\ref_resolver.js"))
-    # Modules dependencies
-    JSManager.register_file(PurePath(this_file_dir, r"assets/js/js_module_instance.js"))
-    # ContentManager
-    JSManager.register_print(ContentManager.print_js())
-    # All of that to the printer
-    printer.register(JSManager.print())
-
-    # Print
-    # printer.print()
-    print("Done")
 
 
 if __name__ == "__main__":
