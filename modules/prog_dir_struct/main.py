@@ -28,10 +28,10 @@ class ProgDirStruct(IModule):
             escaped_check = import_module("prog_dir_struct.escaped_check")
             dir_meta_check = import_module("prog_dir_struct.dir_meta_check")
             directory_check = import_module("prog_dir_struct.directory_check")
-            self.module_manager.register_check(self.info.get("codename"), escaped_check.TXTCheck(), "pre")
-            self.module_manager.register_check(self.info.get("codename"), directory_check.TXTCheck(), "pre")
-            self.module_manager.register_check(self.info.get("codename"), escaped_check.TXTCheck(), "mid")
-            self.module_manager.register_check(self.info.get("codename"), dir_meta_check.TXTCheck(self.module_manager), "post")
+            self.module_manager.register_check(self.info.get("codename"), escaped_check.EscapedCheck(), "pre")
+            self.module_manager.register_check(self.info.get("codename"), directory_check.DirectoryCheck(), "pre")
+            self.module_manager.register_check(self.info.get("codename"), escaped_check.EscapedCheck(), "mid")
+            self.module_manager.register_check(self.info.get("codename"), dir_meta_check.DirMetaCheck(self.module_manager), "post")
 
     def get_metadata(self, value, is_file: bool) -> dict:
         return dict()
