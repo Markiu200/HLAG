@@ -31,7 +31,7 @@ class ProgDirStruct(IModule):
             self.module_manager.register_check(self.info.get("codename"), escaped_check.TXTCheck(), "pre")
             self.module_manager.register_check(self.info.get("codename"), directory_check.TXTCheck(), "pre")
             self.module_manager.register_check(self.info.get("codename"), escaped_check.TXTCheck(), "mid")
-            self.module_manager.register_check(self.info.get("codename"), dir_meta_check.TXTCheck(), "post")
+            self.module_manager.register_check(self.info.get("codename"), dir_meta_check.TXTCheck(self.module_manager), "post")
 
     def get_metadata(self, value, is_file: bool) -> dict:
         return dict()

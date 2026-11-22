@@ -1,21 +1,16 @@
 import os
 # Own imports
-from lib.module_facade import BaseCheck, DocumentNode, ModuleFacade, Card
+from lib.base_check import BaseCheck
 
 
 class DirMetaCheck(BaseCheck):
-    def check(self, dir_node: DocumentNode):
+    def check(self, dir_node):
         result = dict()
         if len(dir_node.children) > 0:
+            raw_pmmodule_instance = self.module_manager.get_module_by_codename("raw").module_instance
             for child in dir_node.children:
                 if os.path.isfile(child.path):
                     if child.path.name == "_meta.txt" or child.path.name == "_metafile.txt":
-                        card = Card(
-                            node=child,
-                            file=True,
-                            meta=dict(),
-                            content=None
-                        )
-                        got_meta = ModuleFacade.get_module("raw").get_metadata_from_file(card)
+                        got_meta = raw_pmmodule_instance.get_metadata(child.path, is_file=True)
                         dir_node.add_metadata(got_meta)
         return result
