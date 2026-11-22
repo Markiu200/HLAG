@@ -1,49 +1,40 @@
+from pathlib import PurePath
 from importlib import import_module
 #
-from lib.module_facade import ModuleFacade, Card, InstanceDBEntry
-from lib.module_management.module_interface import IModule
+from lib.module_manager import ModuleManager
+from lib.imodule import IModule
 
 
-def get_module_main_class():
-    return ProgDirStruct
+def register(module_manager: ModuleManager):
+    return ProgDirStruct(module_manager)
 
 
 class ProgDirStruct(IModule):
-    escaped_check = import_module(f"prog_dir_struct.escaped_check")
-    dir_meta_check = import_module(f"prog_dir_struct.dir_meta_check")
-    directory_check = import_module(f"prog_dir_struct.directory_check")
-
-    @classmethod
-    def get_info(cls) -> dict:
-        return {
-            "name": "prog_dir_struct",
+    def __init__(self, module_manager: ModuleManager | None = None):
+        super().__init__()
+        self.module_path = PurePath(__file__).parent
+        self.info = {
+            "codename": "prog_dir_struct",
             "priority": 10,
-            "dependencies": []
+            "controller": None
         }
+        self.module_manager = module_manager
+        if self.module_manager:
+            self.config = module_manager.config
 
-    @classmethod
-    def register_checks(cls):
-        ModuleFacade.register_initial_dir_check(cls.escaped_check.EscapedCheck())
-        ModuleFacade.register_initial_dir_check(cls.directory_check.DirectoryCheck())
-        ModuleFacade.register_check(cls.escaped_check.EscapedCheck())
-        ModuleFacade.register_final_dir_check(cls.dir_meta_check.DirMetaCheck())
+    def pm_init(self):
+        if self.module_manager:
+            # Register checks
+            escaped_check = import_module("prog_dir_struct.escaped_check")
+            dir_meta_check = import_module("prog_dir_struct.dir_meta_check")
+            directory_check = import_module("prog_dir_struct.directory_check")
+            self.module_manager.register_check(self.info.get("codename"), escaped_check.TXTCheck(), "pre")
+            self.module_manager.register_check(self.info.get("codename"), directory_check.TXTCheck(), "pre")
+            self.module_manager.register_check(self.info.get("codename"), escaped_check.TXTCheck(), "mid")
+            self.module_manager.register_check(self.info.get("codename"), dir_meta_check.TXTCheck(), "post")
 
-    @classmethod
-    def register_files(cls):
-        pass
-
-    @classmethod
-    def get_metadata_from_file(cls, card: Card) -> dict:
+    def get_metadata(self, value, is_file: bool) -> dict:
         return dict()
 
-    @classmethod
-    def get_metadata_from_data(cls, card: Card) -> dict:
+    def parse(self, value, metadata: dict, is_file: bool) -> dict:
         return dict()
-
-    @classmethod
-    def parse_file(cls, card: Card) -> InstanceDBEntry:
-        return InstanceDBEntry("", None, None)
-
-    @classmethod
-    def parse_data(cls, card: Card) -> InstanceDBEntry:
-        return InstanceDBEntry("", None, None)
