@@ -4,7 +4,6 @@ if __name__ == '__main__':
     from sys import path as sys_path
     from pathlib import PurePath
     sys_path.append(str(PurePath(__file__).parent.parent))
-from lib.base_check import BaseCheck
 
 
 class IModule(ABC):

@@ -7,7 +7,6 @@ if __name__ == '__main__':
     from sys import path as sys_path
     sys_path.append(str(PurePath(__file__).parent.parent))
 from lib.models.dn_ref import Ref
-from lib.models.dn_data import Data
 
 
 class DocumentNode:
