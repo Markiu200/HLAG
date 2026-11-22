@@ -1,8 +1,8 @@
 # Own imports
-from lib.module_facade import BaseCheck, DocumentNode
+from lib.base_check import BaseCheck
 
 
 class DirectoryCheck(BaseCheck):
-    def check(self, node: DocumentNode):
-        node.add_attribute("directory")
+    def check(self, document_node):
+        document_node.add_attribute("directory")
         return "directory"
