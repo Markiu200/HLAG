@@ -16,7 +16,7 @@ class ProgDirStruct(IModule):
         self.info = {
             "codename": "prog_dir_struct",
             "priority": 10,
-            "controller": None
+            "controller": "null"
         }
         self.module_manager = module_manager
         if self.module_manager:
