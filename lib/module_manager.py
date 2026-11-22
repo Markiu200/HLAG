@@ -151,6 +151,12 @@ class ModuleManager:
             keyed[module.codename] = module
         return keyed
 
+    def get_module_by_codename(self, codename: str) -> Module | None:
+        for module in self.registered_modules:
+            if module.codename == codename:
+                return module
+        return None
+
     def get_checks_list(self):
         return self.registered_checks
 
