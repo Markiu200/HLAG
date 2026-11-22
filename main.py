@@ -53,8 +53,8 @@ def main(config: Config, module_manager: ModuleManager):
     try:
         if not os_path.isdir(str(config_ns.get("target_path"))):
             raise NotADirectoryError()
-        DocumentNode.set_root_path(config_ns.get("target_path"))
-        root_node = DocumentNode(config_ns.get("target_path"), True)
+        DocumentNode.set_root_path(PurePath(config_ns.get("target_path")))
+        root_node = DocumentNode(PurePath(config_ns.get("target_path")), True)
         root_node.set_metadata("title", "Home")
         # root_node.set_metadata("relPath", "_")
         # root_node.set_metadata("hostPath", "_")
