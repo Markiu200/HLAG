@@ -3,6 +3,7 @@ import os
 import logging
 from sys import path as sys_path
 from pathlib import PurePath
+
 # Own imports
 if __name__ == '__main__':
     sys_path.append(str(PurePath(__file__).parent.parent))
@@ -29,12 +30,21 @@ class RegisteredCheck:
 
 
 class RegisteredPrint:
-    def __init__(self, codename: str, value, print_type: str, is_file: bool, is_delayed: bool):
+    def __init__(
+                self,
+                codename: str,
+                value,
+                print_type: str,
+                is_file: bool = False,
+                is_delayed: bool = False,
+                is_callback: bool = False
+                ):
         self.codename = codename
         self.value = value
         self.print_type = print_type
         self.is_file = is_file
         self.is_delayed = is_delayed
+        self.is_callback = is_callback
 
 
 class ModuleManager:
@@ -69,7 +79,8 @@ class ModuleManager:
             raise NotADirectoryError(f"User module directory {modules_path} not found.")
 
     def _fetch_modules(self):
-        modules_directory_list = [f.name for f in os.scandir(self.modules_dir_path) if f.is_dir() and not f.name.startswith("_")]
+        modules_directory_list = [f.name for f in os.scandir(self.modules_dir_path) if
+                                  f.is_dir() and not f.name.startswith("_")]
         if self.logger:
             self.logger.info(f"Found {len(modules_directory_list)} user modules - {modules_directory_list}")
         try:
@@ -79,7 +90,8 @@ class ModuleManager:
                 module_path = PurePath(self.modules_dir_path, module_dir_name)
                 if not os.path.isfile(str(PurePath(module_path, "main.py"))):
                     if self.logger:
-                        self.logger.error(f"Directory {module_dir_name} in module directory has no main.py file - skipping")
+                        self.logger.error(
+                            f"Directory {module_dir_name} in module directory has no main.py file - skipping")
                     continue
 
                 # Step 2 - Try to register
@@ -128,11 +140,19 @@ class ModuleManager:
         #
         self.registered_modules.append(new_module)
 
-    def register_print(self, codename: str, value, print_type: str, is_file: bool, is_delayed: bool):
+    def register_print(
+            self,
+            codename: str,
+            value,
+            print_type: str,
+            is_file: bool = False,
+            is_delayed: bool = False,
+            is_callback: bool = False
+    ):
         """Meant to be used by pmmodules in their __init__. 'codename' would be their codename."""
         self.registered_prints.append(RegisteredPrint
-            (codename, value, print_type, is_file, is_delayed)
-        )
+                                      (codename, value, print_type, is_file, is_delayed, is_callback)
+                                      )
 
     def register_check(self, codename: str, check: BaseCheck, check_type: str):
         """Meant to be used by pmmodules in their __init__. 'codename' would be their codename."""
@@ -178,6 +198,7 @@ __all__ = [ModuleManager, Module, RegisteredPrint, RegisteredCheck]
 
 if __name__ == '__main__':
     from init_config import init_config, init_logger
+
     #
     init_logger()
     config_ = init_config(PurePath(__file__).parent.parent)
