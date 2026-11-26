@@ -6,6 +6,7 @@ if __name__ == '__main__':
     from sys import path as sys_path
     sys_path.append(str(PurePath(__file__).parent.parent))
 from lib.registerables import Registerable, FileRegisterable, DelayedFileRegisterable, CodeRegisterable, DelayedCodeRegisterable
+from lib.registerables import CallbackRegistrable, DelayedCallbackRegistrable
 
 
 class CodeBlock:
@@ -18,8 +19,12 @@ class CodeBlock:
         if logger_name:
             self.logger = logging.getLogger(logger_name)
 
-    def register(self, value: str | PurePath, is_file: bool = False, is_delayed: bool = False):
-        if is_delayed and is_file:
+    def register(self, value: str | object | PurePath, is_file: bool = False, is_delayed: bool = False, is_callback: bool = False):
+        if is_callback and is_delayed:
+            self.registered_delayed_prints.append(DelayedCallbackRegistrable(value))
+        elif is_callback and not is_delayed:
+            self.registered_prints.append(CallbackRegistrable(value))
+        elif is_delayed and is_file:
             if os_path.isfile(str(value)):
                 self.registered_delayed_prints.append(DelayedFileRegisterable(value))
             else:
@@ -55,6 +60,9 @@ class CodeBlock:
 
 
 if __name__ == '__main__':
+    def print_callback():
+        return "Print callback!"
+
     base_path_ = PurePath(__file__).parent.parent
     file1_ = PurePath(base_path_, "inputs", "_css1.css")
     file2_ = PurePath(base_path_, "inputs", "_css2.css")
@@ -66,6 +74,7 @@ if __name__ == '__main__':
     js_manager_.register(file2_, True)
     js_manager_.register(file3_, True)
     js_manager_.register(code1_)
+    js_manager_.register(print_callback, is_callback=True)
     #
     result_ = js_manager_.print()
     print(result_)
