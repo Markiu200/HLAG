@@ -67,18 +67,24 @@ def main(config: Config, module_manager: ModuleManager):
         raise e
 
     #
+    # ContentManager - initialize
+    #
+    content_manager = ContentManager(module_manager.get_modules_dict_by_codename())
+    toolbox.content_manager = content_manager
+
+    #
     # Structure scanner part
     #
     try:
         if root_node:
             structure_scanner = StructureScanner(root_node)
+            toolbox.structure_scanner = structure_scanner
             ## Register checks
             checks_list = module_manager.get_checks_list()
             checks_list.sort(key=lambda chck: chck.check_priority)
             for check in checks_list:
                 structure_scanner.register_check(check.check, check.check_type)
             structure_scanner.scan()
-            toolbox.structure_scanner = structure_scanner
     except NotADirectoryError as e:
         if logger:
             logger.critical(f"Source path {config_ns.get('target_path')} is not an directory")
@@ -122,10 +128,8 @@ def main(config: Config, module_manager: ModuleManager):
     css_manager.register(PurePath(assets_dir, "css", "default.css"), is_file=True, is_delayed=False)
 
     #
-    # ContentManager part
+    # ContentManager - run
     #
-    content_manager = ContentManager(module_manager.get_modules_dict_by_codename())
-    toolbox.content_manager = content_manager
     content_manager.run(root_node)
 
     #
