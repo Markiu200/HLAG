@@ -8,8 +8,8 @@ from lib.document_node import DocumentNode
 
 
 class BaseCheck(ABC):
-    def __init__(self, module_manager=None):
-        self.check_priority = 10
+    def __init__(self, module_manager=None, check_priority=10):
+        self.check_priority = check_priority
         self.module_manager = module_manager
 
     @abstractmethod
