@@ -56,6 +56,7 @@ def main(config: Config, module_manager: ModuleManager):
         DocumentNode.set_root_path(PurePath(config_ns.get("target_path")))
         root_node = DocumentNode(PurePath(config_ns.get("target_path")), True)
         root_node.set_metadata("title", "Home")
+        toolbox.root_node = root_node
         # root_node.set_metadata("relPath", "_")
         # root_node.set_metadata("hostPath", "_")
         # root_node.set_metadata("relLink", "_")

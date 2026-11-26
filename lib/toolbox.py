@@ -6,3 +6,4 @@ class Toolbox:
         self.js_manager = None
         self.linker = None
         self.assets_manager = None
+        self.root_node = None
