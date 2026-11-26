@@ -154,7 +154,7 @@ def main(config: Config, module_manager: ModuleManager):
     js_manager.register(PurePath(assets_dir, "js", "js_ref_resolver.js"), is_file=True, is_delayed=False)
 
     #
-    # JS population - ContentManager / CodeBocks - register prints for used PMModules
+    # JS & CSS population - ContentManager / CodeBocks - register prints for used PMModules
     #
     encountered_modules_codenames = [x.codename for x in content_manager.get_used_modules()]
     registered_prints = module_manager.get_prints_list()
@@ -162,9 +162,9 @@ def main(config: Config, module_manager: ModuleManager):
         module_prints = [x for x in registered_prints if x.codename == codename]
         for a_print in module_prints:
             if a_print.print_type == "js":
-                js_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed)
+                js_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed, is_callback=a_print.is_callback)
             elif a_print.print_type == "css":
-                css_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed)
+                css_manager.register(a_print.value, is_file=a_print.is_file, is_delayed=a_print.is_delayed, is_callback=a_print.is_callback)
 
     #
     # JS population - ContentManager JS itself
