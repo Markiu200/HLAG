@@ -81,7 +81,7 @@ def main(config: Config, module_manager: ModuleManager):
             toolbox.structure_scanner = structure_scanner
             ## Register checks
             checks_list = module_manager.get_checks_list()
-            checks_list.sort(key=lambda chck: chck.check_priority)
+            checks_list.sort(key=lambda chck: chck.check_priority, reverse=False)
             for check in checks_list:
                 structure_scanner.register_check(check.check, check.check_type)
             structure_scanner.scan()
