@@ -1,9 +1,9 @@
 # Own imports
-from lib.module_facade import BaseCheck, DocumentNode
+from lib.base_check import BaseCheck
 
 
 class NavSeparatorCheck(BaseCheck):
-    def check(self, node: DocumentNode):
-        if node.metadata.get("nav-separator"):
-            node.add_attribute("escaped")
+    def check(self, document_node):
+        if document_node.metadata.get("nav-separator"):
+            document_node.add_attribute("escaped")
         return "nav-separator"
