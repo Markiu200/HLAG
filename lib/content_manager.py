@@ -63,6 +63,7 @@ class ContentManager:
                     "meta": self.current_node.metadata
                 }
             )
+        self.current_node = None
 
     def nest_ref(self, module_: str, content, metadata: dict) -> Ref:  # Meant to be called by pm_modules themselves
         # Step 1 - get module
@@ -79,14 +80,17 @@ class ContentManager:
         # Step 3 - register that instance and fetch Ref record
         instance_no = self.register_record(module_)
         ref = Ref(module=module_, ref_id=instance_no)
-        self.current_node.nested_refs.append(ref)
+        meta_copy = metadata
+        if self.current_node:
+            self.current_node.nested_refs.append(ref)
+            meta_copy = self.current_node.metadata
         # Record: {pm_module, id, data, meta}; "Instance" added in separate method.
         self.records.append(
             {
                 "module": module.codename,
                 "id": instance_no,
                 "data": pm_module_result,
-                "meta": dict(self.current_node.metadata)
+                "meta": dict(meta_copy)
             }
         )
         #
