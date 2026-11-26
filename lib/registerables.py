@@ -9,6 +9,9 @@ class Registerable(ABC):
     def is_file(self) -> bool:
         return False
 
+    def is_callback(self) -> bool:
+        return False
+
     @abstractmethod
     def get(self):
         pass
@@ -51,3 +54,25 @@ class DelayedCodeRegisterable(CodeRegisterable):
 
     def __init__(self, code: str):
         super().__init__(code)
+
+
+class CallbackRegistrable(Registerable):
+    def __init__(self, callback):
+        self.callback = callback
+
+    def is_callback(self) -> bool:
+        return True
+
+    def get(self):
+        return self.callback()
+
+
+class DelayedCallbackRegistrable(CallbackRegistrable):
+    def __init__(self, callback):
+        super().__init__(callback)
+
+    def is_delayed(self) -> bool:
+        return True
+
+    def get(self):
+        return self.callback()
