@@ -117,7 +117,7 @@ def main(config: Config, module_manager: ModuleManager):
     toolbox.js_manager = js_manager
     ## Register static JS
     js_manager.register(PurePath(assets_dir, "js", "state_manager.js"), is_file=True, is_delayed=False)
-    js_manager.register(PurePath(assets_dir, "js", "state_manager.js"), is_file=True, is_delayed=True)
+    js_manager.register(PurePath(assets_dir, "js", "state_manager_delayed.js"), is_file=True, is_delayed=True)
 
     #
     # CSS manager part
