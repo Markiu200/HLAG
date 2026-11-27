@@ -6,8 +6,8 @@ def grouped_dict_to_grouped_list(dict_in: dict) -> list:
     """
     result = []
     for dict_key, dict_value in dict_in.items():
-        result.append(dict_key)
-        result.append(dict_value)
+        pair = [dict_key, dict_value]
+        result.append(pair)
     return result
 
 
