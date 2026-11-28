@@ -190,10 +190,18 @@ class Raw(IModule):
                 # )
                 # jsref = ModuleFacade.snippets.get_ref(order_card).as_string()
                 if self.module_manager:
-                    jsref = self.module_manager.toolbox.content_manager.nest_ref(
-                        parts[0], parts[1], new_meta
-                    )
-                    jsref = f"{self.jsref_open}{jsref.module},{jsref.ref_id}{self.jsref_close}"
+                    had_exception = False
+                    try:
+                        jsref = self.module_manager.toolbox.content_manager.nest_ref(
+                            parts[0], parts[1], new_meta
+                        )
+                    except RuntimeError:
+                        had_exception = True
+                    if had_exception:
+                        had_exception = False
+                        jsref = f"MODULE_{parts[0]}_NOT_FOUND"
+                    else:
+                        jsref = f"{self.jsref_open}{jsref.module},{jsref.ref_id}{self.jsref_close}"
                 else:
                     jsref = f"{self.jsref_open}REPL,X{self.jsref_close}"
                 new_content = "".join([new_content, jsref])
