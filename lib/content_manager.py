@@ -81,7 +81,6 @@ class ContentManager:
         meta_copy = metadata
         if self.current_node:
             self.current_node.nested_refs.append(ref)
-            meta_copy = self.current_node.metadata
         # Record: {pm_module, id, data, meta}; "Instance" added in separate method.
         self.records.append(
             {
