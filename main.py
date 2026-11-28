@@ -14,7 +14,7 @@ from lib.assets_manager import AssetsManager
 from lib.code_block import CodeBlock
 from lib.content_manager import ContentManager
 from assets.html_snippets import html_snippets
-from utils import dict_list_to_grouped_dict, grouped_dict_to_grouped_list
+from lib.utils import dict_list_to_grouped_dict, grouped_dict_to_grouped_list
 from lib.linker import Linker
 
 
