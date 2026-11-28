@@ -34,28 +34,32 @@ class Linker:
         self.link_map: list[LinkRecord] = []
 
     def pair_directories(self, root_node):
-        """"""
+        self._pair_directories_loop(root_node)
         for node in root_node:
-            if node.has_attribute("directory"):
-                host_path = node.metadata.get("hostPath", None)
-                rel_path = node.metadata.get("relPath", None)
-                rel_link = node.metadata.get("relLink", None)
-                if host_path:
+            self._pair_directories_loop(node)
+
+    def _pair_directories_loop(self, document_node):
+        """"""
+        if document_node.has_attribute("directory"):
+            host_path = document_node.metadata.get("hostPath", None)
+            rel_path = document_node.metadata.get("relPath", None)
+            rel_link = document_node.metadata.get("relLink", None)
+            if host_path:
+                self.link_map.append(LinkRecord(
+                    link=host_path,
+                    rel_path=rel_path,
+                    rel_ref=document_node.ref,
+                    host_path=host_path,
+                    host_ref=document_node.ref
+                ))
+                if rel_link:
                     self.link_map.append(LinkRecord(
-                        link=host_path,
+                        link=rel_link,
                         rel_path=rel_path,
-                        rel_ref=node.ref,
+                        rel_ref=document_node.ref,
                         host_path=host_path,
-                        host_ref=node.ref
+                        host_ref=document_node.ref
                     ))
-                    if rel_link:
-                        self.link_map.append(LinkRecord(
-                            link=rel_link,
-                            rel_path=rel_path,
-                            rel_ref=node.ref,
-                            host_path=host_path,
-                            host_ref=node.ref
-                        ))
 
     def pair_files(self, records: list):
         links = dict()
