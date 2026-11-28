@@ -48,10 +48,9 @@ class ContentManager:
 
             # Step 3 - parse file by pm module
             pm_module_result = module.module_instance.parse(node.path, node.metadata, is_file=True)
-            print(pm_module_result)
 
             # Step 4 - register that instance and fetch Ref record
-            instance_no = self.register_record(module)
+            instance_no = self.register_record(module.codename)
             ref = Ref(module=module.codename, ref_id=instance_no)
             node.ref = ref
             # Record: {pm_module, id, data, meta}; "Instance" added in separate method.
@@ -75,7 +74,6 @@ class ContentManager:
 
         # Step 2 - parse file by pm module
         pm_module_result = module.module_instance.parse(content, metadata, is_file=False)
-        print(pm_module_result)
 
         # Step 3 - register that instance and fetch Ref record
         instance_no = self.register_record(module_)
